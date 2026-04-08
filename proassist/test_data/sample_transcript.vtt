@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.500
+Alice: Good morning everyone. Let's get started with the weekly standup.
+
+00:00:05.500 --> 00:00:15.000
+Bob: Morning. So I finished the authentication module yesterday. All tests are passing. I'm going to move on to the payment integration today.
+
+00:00:15.000 --> 00:00:25.000
+Charlie: Nice. I'm still working on the search feature. The Elasticsearch indexing is taking longer than expected. I think I'll need another two days, so by Friday.
+
+00:00:25.000 --> 00:00:35.000
+Diana: I wrapped up the user onboarding flow. But I found a critical bug — when users sign up with Google OAuth, the profile picture isn't syncing. It needs to be fixed before we launch.
+
+00:00:35.000 --> 00:00:45.000
+Alice: That sounds urgent. Diana, can you file a bug and prioritize it? We can't launch with broken OAuth.
+
+00:00:45.000 --> 00:00:55.000
+Diana: Already filed it. I'll fix it today — it should be a quick patch in the OAuth callback handler.
+
+00:00:55.000 --> 00:01:05.000
+Alice: Good. Bob, for the payment integration, are you using Stripe or did we decide on something else?
+
+00:01:05.000 --> 00:01:15.000
+Bob: We decided to go with Stripe. The team agreed last week that their API is the most mature for our needs.
+
+00:01:15.000 --> 00:01:25.000
+Alice: Right. Make sure you coordinate with Charlie on the webhook endpoints — search and payments both need event processing.
+
+00:01:25.000 --> 00:01:35.000
+Charlie: Yeah, let's sync on that after this meeting. I'll set up a shared event bus so we don't duplicate infrastructure.
+
+00:01:35.000 --> 00:01:45.000
+Alice: Perfect. One last thing — the product demo for stakeholders is next Thursday. We need the onboarding, auth, and payment flows working end-to-end by Wednesday. That's non-negotiable.
+
+00:01:45.000 --> 00:01:55.000
+Bob: Understood. I'll make sure payment is ready by Tuesday to give us buffer.
+
+00:01:55.000 --> 00:02:05.000
+Alice: Great. Let's wrap up. Everyone knows their priorities. Ping me if anything is blocked.

@@ -1,0 +1,77 @@
+Customer Quarterly Business Review — Acme Corp — April 7, 2026
+Attendees from us: Priya (Account Manager), Vikram (Solutions Engineer)
+Attendees from Acme Corp: David (VP Engineering), Nicole (CTO), James (Procurement)
+
+Priya: Good afternoon everyone. Thanks for making time. Today we want to cover three things: the rollout status of our platform across your team, the issues you've raised in the last quarter, and your renewal which is coming up in June. Sound good?
+
+David: Sounds good. We have a hard stop at 4pm so let's keep it tight.
+
+Priya: Got it. Vikram, walk us through the rollout status.
+
+Vikram: Sure. As of today, you have 47 active users across engineering and product. The original target was 60 by end of March. We're behind because of two reasons: the SSO integration with Okta took longer than expected, and there were some onboarding issues with the new user training materials. Both are resolved now. If we open the floodgates this week we can hit 60 users by April 18th.
+
+Nicole: That's actually a problem. We were planning to bring on the data team next, which would add another 25 seats. If you're still struggling with rollout to 60, can you handle 85?
+
+Vikram: Yes, the bottleneck wasn't capacity, it was integration. Both blockers are fixed. We can absolutely handle 85.
+
+Nicole: Okay, then I'd like to commit to bringing the data team on by end of May. That puts us at 85 active users. Does that change anything on our contract?
+
+James: It doesn't change the contract terms, but it does affect the renewal pricing. Priya, can you put together a proposal for the expanded seat count?
+
+Priya: Yes, I'll have a proposal in your inbox by Friday April 11. It'll cover the additional 25 seats plus the renewal terms for the existing 60.
+
+Priya: Now let's talk about the issues. David, you raised three things last month — the API rate limiting, the export feature, and the audit logs. Let's go through each.
+
+David: Right. The API rate limiting is causing us real problems. Our daily ETL job runs against your API and we're hitting the rate limit halfway through. We had to split the job into smaller chunks which is slower and more error-prone. Can you raise our limits?
+
+Vikram: I checked your account. You're on the Standard tier which is 1000 requests per minute. Enterprise tier is 10x that. As part of your renewal, I can include a temporary upgrade to Enterprise rate limits effective immediately, even before the new contract starts.
+
+David: That works.
+
+Vikram: I'll get that pushed out today. The Acme Corp account will have Enterprise rate limits by tomorrow morning IST.
+
+David: Thanks. Second issue — the export feature. We need bulk export to S3 and right now only manual CSV download is supported.
+
+Priya: This is a known feature request. Vikram, where are we on the S3 export?
+
+Vikram: It's on our roadmap for Q3. I can ask the product team to prioritize it given Acme is a key customer. No promises but I'll push.
+
+Nicole: Q3 is too late for us. We were hoping for end of Q2.
+
+Vikram: Let me see what I can do. I'll get back to you with a firm answer by next Wednesday April 16.
+
+David: Last issue — the audit logs. Right now we can see what users do but we can't see what API calls are being made by service accounts. For SOC 2 compliance, we need both.
+
+Vikram: I have good news on this one. The service account audit logs feature shipped last week. It just isn't enabled by default. I'll enable it on your account today and send you the documentation.
+
+David: Wait, last week? Why weren't we notified?
+
+Vikram: Honestly, that's a miss on our communication side. Priya should have flagged it.
+
+Priya: Apologies, David. We're updating our customer communication process so this doesn't happen again. I'll personally make sure you get release notes for any feature that affects your stated requirements.
+
+David: Appreciated.
+
+Nicole: One thing not on the original agenda. We're hearing about your competitor — Quantum AI — pitching us hard. They claim feature parity at 30% lower cost. I'm not seriously considering switching, but I need to be able to defend the relationship internally. Can you put together a one-pager that shows the differentiators?
+
+Priya: Absolutely. I'll have that to you by April 14, two days before your next internal review.
+
+James: One more thing from procurement. We're going to need a new MSA signed for the renewal. Our legal team has some redlines on data residency clauses. Can your legal team review those?
+
+Priya: Yes. James, please send the redlined MSA to legal@ourcompany.com and CC me. Our legal turnaround is usually 5 business days.
+
+James: Will do today.
+
+Priya: Okay, let me recap:
+- Vikram: enable Enterprise rate limits today; push for Q2 S3 export answer by April 16; enable service account audit logs today
+- Priya: send seat expansion + renewal proposal by April 11; send competitive differentiator one-pager by April 14
+- James: send redlined MSA to legal today
+- David and Nicole: targeting 85 active users by end of May, including the data team
+
+Did I miss anything?
+
+Nicole: No, that covers it.
+
+David: Same. Thanks for the detailed walkthrough.
+
+Priya: Thank you both. Next QBR is in July. We'll send the calendar invite next week. Have a great rest of your day.

@@ -1,0 +1,89 @@
+Engineering Architecture Review — April 7, 2026
+Attendees: Sarah (Tech Lead), Raj (Senior Engineer), Mei (Platform), Tom (Security), Lisa (Data)
+
+Sarah: Today we're reviewing three things: the new microservice architecture proposal, the database sharding strategy, and the security audit findings. Let's start with Raj's microservice proposal.
+
+Raj: Right. So the current monolith is becoming hard to maintain. I'm proposing we split it into four services to start: auth, billing, notifications, and the core API. Each would have its own database, deploy independently, and communicate over gRPC. I have a 12-page design doc in Confluence — the link is in the meeting invite.
+
+Mei: I read it last night. Overall I'm in favor but I have concerns. First, observability — once we have four services, debugging cross-service issues gets exponentially harder. Are we investing in distributed tracing before we split, or after?
+
+Raj: Good question. I think before. We should have OpenTelemetry instrumented in the monolith, validate it works, then split.
+
+Sarah: Agreed. Mei, can you own setting up OpenTelemetry across the monolith? Target: end of April.
+
+Mei: Yeah, I can do that. I'll need help from the platform team on the collector infrastructure.
+
+Tom: From security — if we split into services with separate databases, we need to think about service-to-service authentication. mTLS at minimum, ideally with workload identity. The current monolith doesn't have any of that because it's all in-process.
+
+Raj: Right. I was planning to use Istio for mTLS but it's a lot of complexity. Maybe we start with simpler API key rotation and move to mTLS later?
+
+Tom: I'd push back on that. Once you're in production with API keys, migrating to mTLS is painful. If we're going to do this, do it right from day one.
+
+Sarah: Tom, what's the effort to set up Istio?
+
+Tom: Two weeks of focused work. I can lead it, but I need a partner from platform.
+
+Sarah: Mei, you pick — do you want to own observability or pair with Tom on Istio? Both are critical.
+
+Mei: I'll take observability since I already started looking at it. Can we get someone else for the Istio work?
+
+Sarah: I'll find someone. Tom, draft the Istio proposal and we'll match resources. Aim for an architecture decision document by Friday April 11.
+
+Tom: Will do.
+
+Sarah: Raj, before we move on — what's the migration path? We can't do a big-bang split.
+
+Raj: Strangler fig pattern. New endpoints go into the new services from day one. Old endpoints get migrated gradually, one by one, over the next 3-4 months. The monolith stays in production until everything is migrated.
+
+Sarah: That makes sense. Document the migration order and dependency map by April 17. Some endpoints will block others.
+
+Raj: Got it.
+
+Sarah: Okay, next topic — Lisa, database sharding.
+
+Lisa: We're hitting query performance issues on the orders table. It's at 800 million rows and growing. Read latency on some queries is over 2 seconds. I've been experimenting with three approaches: vertical partitioning, horizontal sharding by customer ID, and just throwing read replicas at it.
+
+The data shows horizontal sharding by customer ID gives the best long-term scalability but requires application-level changes. Read replicas are a quick win but only buy us another 6 months before we hit the same wall.
+
+Sarah: What's your recommendation?
+
+Lisa: Do both. Add read replicas this sprint to get immediate relief. Start designing the sharding migration in parallel for Q3.
+
+Sarah: Cost?
+
+Lisa: Read replicas — about $400/month for two replicas. Sharding migration — engineering time only, maybe 4 weeks of one engineer.
+
+Sarah: Approved on the read replicas, do those this week. Sharding design — write a proposal by April 24, we'll review it at the next architecture meeting.
+
+Lisa: Got it.
+
+Tom: Last topic — security audit findings. The external auditor sent us their report yesterday. 23 findings: 4 critical, 8 high, 11 medium-low.
+
+The 4 critical ones:
+1. SQL injection in the legacy admin panel — nobody's used it in months but it's still deployed
+2. Session tokens stored in localStorage instead of httpOnly cookies
+3. No rate limiting on the password reset endpoint — vulnerable to enumeration
+4. Outdated dependency with a known RCE — log4j alternative we use
+
+Sarah: All four critical findings need to be fixed within 7 days per our security policy. Tom, who owns each?
+
+Tom: I can take #1 (delete the admin panel) and #4 (update the dependency). Items 2 and 3 are application-level changes. Need someone from the product engineering team.
+
+Sarah: Raj, can you own items 2 and 3?
+
+Raj: With the microservice work, my plate is full. Can you give me one of the high findings instead and assign 2 and 3 to someone else?
+
+Sarah: Fair enough. I'll find another owner today and follow up. The deadline doesn't slip — April 14.
+
+Tom: One more thing on security — I'd like to start running automated vulnerability scans in CI. There's a tool called Snyk we can integrate. I'll need budget approval for the paid plan, around $500/month.
+
+Sarah: Get me the proposal with cost-benefit, I'll take it to leadership next week.
+
+Sarah: Okay, summary:
+- Mei: OpenTelemetry across monolith, end of April
+- Tom: Istio architecture decision doc by April 11; security findings #1 and #4 by April 14; Snyk proposal for next week
+- Raj: Microservice migration order and dependency map by April 17
+- Lisa: Read replicas this week; sharding proposal by April 24
+- Sarah: Find owners for security findings #2 and #3 today; find Istio partner
+
+Any questions? No? Let's wrap. Thanks everyone.

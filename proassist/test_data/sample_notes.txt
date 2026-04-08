@@ -1,0 +1,26 @@
+Sprint Planning Meeting - March 27, 2026
+Participants: Alice, Bob, Charlie, Diana
+
+Alice: Let's start with the API migration. We need to move to v2 before the release. Bob, can you handle that?
+
+Bob: Sure, I can start on it. When do we need it done?
+
+Alice: ASAP — it's blocking the mobile team. Ideally by end of next week, April 3rd.
+
+Charlie: I've been looking at the database options. I think we should go with Firestore over Postgres. The serverless scaling fits our use case better and it's cheaper for our current traffic.
+
+Diana: I agree. Let's go with Firestore.
+
+Alice: Alright, final call — we're going with Firestore. Charlie, can you set up the Firestore instance and the data models?
+
+Charlie: Yeah, I'll have a proposal ready by Monday.
+
+Bob: One more thing — we need a design review for the new dashboard. Who's going to lead that?
+
+Diana: I can do it, but I need the mockups from the design team first. I'll follow up with them.
+
+Alice: Great. Also, we should think about the CI/CD pipeline updates. We've been having flaky tests in staging. Charlie, can you look into that when you get a chance?
+
+Charlie: Sure, I'll add it to my list.
+
+Alice: Okay, I think that covers everything. Bob on API migration, Charlie on Firestore and CI/CD, Diana on design review. Let's sync again next Wednesday.

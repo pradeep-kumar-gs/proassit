@@ -1,0 +1,72 @@
+Product Launch Sync — April 7, 2026
+Attendees: Alice (PM), Bob (Backend), Charlie (Frontend), Diana (QA), Eric (Design)
+
+Alice: Good morning everyone. Two weeks until launch on April 21st. Let's go around and get status updates. Bob, kick us off.
+
+Bob: Payment integration is in pretty good shape. Stripe is fully wired up, webhook endpoints are deployed to staging. The one issue I'm hitting is the refund flow — there's an edge case where partial refunds aren't reconciling correctly with our internal ledger. I think it's fixable but I need another two days to investigate. So done by Wednesday April 9th.
+
+Alice: Is that a blocker for launch?
+
+Bob: Yes. We can't ship payments without refunds working end-to-end.
+
+Alice: Okay, that's our top priority then. Bob, treat this as critical — drop everything else.
+
+Bob: Got it.
+
+Charlie: Frontend is almost done. The checkout flow, account dashboard, and the new pricing page all look great. Eric and I finalized the dark mode last week. The remaining work is the email notification templates — I haven't started those because we were waiting for marketing's copy. Is that available yet?
+
+Alice: I'll ping marketing today and get you the copy by tomorrow morning. Once you have it, how long for the templates?
+
+Charlie: One day. I can have all six templates done by Thursday April 10th.
+
+Diana: From QA, I've been running regression tests against the staging build. Found three bugs so far:
+1. The forgot password email link expires immediately on Safari — Bob, that's on you.
+2. Profile picture upload fails for files over 5MB even though the limit is supposed to be 10MB.
+3. The promo code field accepts any string, even gibberish, then fails silently at checkout.
+
+The profile picture and promo code bugs are critical for launch. The Safari email bug is annoying but Safari users can use a different browser.
+
+Alice: Diana, file all three as GitHub Issues. Bob, the Safari one and the promo code one are yours. Charlie, the profile picture upload looks like a frontend validation issue — can you take that?
+
+Charlie: Yeah, I'll handle it.
+
+Bob: The Safari forgot-password bug — I think it's a token expiration timezone issue. Should be a quick fix, today.
+
+Eric: From design, I have all the launch assets ready — hero image, social cards, app store screenshots, the email banner. I uploaded everything to the shared drive yesterday. One thing still pending: the launch announcement video. I'm working with the agency on it. Their first cut comes back tomorrow and we'll need at least one round of revisions.
+
+Alice: Eric, when's the realistic delivery on the video?
+
+Eric: April 15th if revisions go smoothly, April 17th worst case.
+
+Alice: Cutting it close. Let's plan for the 15th.
+
+Diana: One more thing — we still don't have a load testing plan. We're expecting a big traffic spike on launch day from the marketing campaign. Has anyone looked at this?
+
+Alice: Good catch. That's been a gap. Bob, can you set up basic load tests using k6 or similar? We need confidence we can handle 10x normal traffic.
+
+Bob: I can do that, but with the refund issue and the Safari bug, I'm stretched. Can someone else own load testing?
+
+Charlie: I could take it after the email templates are done.
+
+Alice: Okay, Charlie owns load testing, starting Friday. Target: have results by Monday April 13th.
+
+Alice: Last item — the launch communication plan. We need to coordinate the blog post, the email announcement to existing users, the social media schedule, and the press release. I'll own that and pull in marketing. By Thursday I'll send out the full launch day timeline.
+
+Diana: Should we also have a war room set up for launch day?
+
+Alice: Yes. Block your calendars: April 21st, all hands, 8am to 6pm IST. I'll send the calendar invite today.
+
+Alice: Quick recap before we close:
+- Bob: refund flow (critical, by Wed Apr 9), Safari email bug (today), promo code validation
+- Charlie: email templates (Thursday Apr 10), profile picture upload bug, load testing (results by Mon Apr 13)
+- Diana: file the 3 bugs as GitHub Issues today, continue regression
+- Eric: launch video by April 15
+- Alice: launch comms plan by Thursday, calendar invite for war room
+
+Anything else?
+
+Charlie: The pricing page A/B test results from last week — did we ever pick a winner?
+
+Alice: I'll check with the analytics team and circle back. Adding to my list.
+
+Alice: Okay, that's a wrap. Ping me on Slack if anything is blocked. Next sync is Thursday same time.
