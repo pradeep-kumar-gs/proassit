@@ -8,7 +8,7 @@ A guided walkthrough showing all 6 agents working together. Designed for live de
 |--|--|
 | **URL** | https://proassist-130346257150.asia-south1.run.app/dev-ui/?app=proassist |
 | **Username** | `proassist` |
-| **Password** | `proassit$apac#hack2026` |
+| **Password** | `refer_slide` |
 
 When the browser prompts for credentials, enter both. The chat UI will load.
 
